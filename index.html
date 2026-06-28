@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Арген & Бактыгүл — Үйлөнүү той</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <!-- 1. Конверт -->
+  <section id="coverScreen" class="cover-screen">
+    <div class="cover-ornament rotate-slow"></div>
+
+    <div class="cover-copy">
+      <p class="small-upper">Үйлөнүү тойго чакыруу</p>
+      <h1>Арген <span>&</span> Бактыгүл</h1>
+      <p class="cover-hint">Конверттин ортосун басыңыз</p>
+    </div>
+
+    <button id="openInviteBtn" class="envelope-btn" aria-label="Чакырууну ачуу">
+      <span class="envelope">
+        <span class="letter">
+          <b>Чакыруу</b>
+          <i></i><i class="short"></i>
+        </span>
+        <span class="env-back"></span>
+        <span class="env-left"></span>
+        <span class="env-right"></span>
+        <span class="env-bottom"></span>
+        <span class="env-top"></span>
+        <span class="seal">♥</span>
+      </span>
+    </button>
+
+    <p class="cover-bottom">Сизди кубанычыбызга күбө болууга чакырабыз</p>
+  </section>
+
+  <!-- 2. Узун чакыруу -->
+  <main id="invitePage" class="invite-page hidden">
+    <button id="musicBtn" class="music-btn" type="button" aria-label="Музыканы күйгүзүү">
+      <span class="music-icon">♪</span>
+      <span id="musicText">Ыр</span>
+    </button>
+
+    <audio id="weddingAudio" loop preload="auto"></audio>
+
+    <section class="hero-section">
+      <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto">
+        <source src="assets/hero-video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content">
+        <p class="small-upper light">Үйлөнүү той</p>
+        <h2 id="heroNames">Арген <span>&</span> Бактыгүл</h2>
+        <p id="heroDate">8-август, 2026 · 16:00</p>
+      </div>
+
+      <div class="paper-tear"></div>
+    </section>
+
+    <section class="section intro-section">
+      <div class="red-symbol">✥</div>
+      <p class="small-upper">Урматтуу коноктор!</p>
+      <h3>Үйлөнүү тоюна чакыруу</h3>
+      <p id="introText" class="lead-text"></p>
+    </section>
+
+    <section class="section story-section">
+      <div class="section-title">
+        <span></span>
+        <p class="script-title">Биздин тарых</p>
+        <span></span>
+      </div>
+
+      <div class="story-card">
+        <h3>Арген жана Бактыгүл</h3>
+        <p id="storyTextOne"></p>
+        <p id="storyTextTwo"></p>
+      </div>
+    </section>
+
+    <section class="section calendar-section">
+      <div class="calendar-head">
+        <h3 id="calendarMonth">ИЮЛЬ</h3>
+        <h3 id="calendarYear">2028</h3>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <p class="calendar-note" id="calendarNote">7-июль — биздин өзгөчө күн</p>
+    </section>
+
+    <section class="place-section">
+      <div class="place-bg" id="placeBg"></div>
+      <div class="place-overlay"></div>
+      <div class="place-content">
+        <p class="script-title light">Той өтүүчү жай</p>
+        <h3 id="cityText">Бишкек шаары</h3>
+        <p id="addressText">Улица Максима Горького, 115 “Altyn Palace” рестораны</p>
+        <a id="mapBtn" class="red-btn" href="#" target="_blank" rel="noopener">КАРТАНЫ АЧУУ ↗</a>
+      </div>
+    </section>
+
+    <section class="section countdown-section">
+      <p class="small-upper">Тойго чейин калды</p>
+      <div class="countdown">
+        <div><b id="days">00</b><span>күн</span></div>
+        <div><b id="hours">00</b><span>саат</span></div>
+        <div><b id="minutes">00</b><span>мүнөт</span></div>
+        <div><b id="seconds">00</b><span>секунд</span></div>
+      </div>
+    </section>
+
+    <section class="section final-section">
+      <div class="border-orn top"></div>
+      <p class="small-upper white">Урматтоо менен той ээлери:</p>
+      <h3 id="hostsText">Алмазбек & Саламат</h3>
+      <p id="finalText">Сиздин келишиңиз биз үчүн чоң кубаныч.</p>
+      <a id="whatsappBtn" class="white-btn" href="#" target="_blank" rel="noopener">Катышууну билдирүү</a>
+      <div class="border-orn bottom"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
