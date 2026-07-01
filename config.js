@@ -6,14 +6,14 @@ window.WEDDING_CONFIG = {
   brideName: "Бактыгүл",
 
   eventTitle: "Үйлөнүү той",
-  dateText: "8-август, 2026 · 16:00",
-  weddingDateISO: "2026-08-08T16:00:00",
+  dateText: "9-август, 2026 · 16:00",
+  weddingDateISO: "2026-08-09T16:00:00",
 
   calendar: {
     monthTitle: "АВГУСТ",
     year: 2026,
     monthNumber: 8,
-    selectedDay: 8
+    selectedDay: 9
   },
   // ВИДЕО ДЛЯ ПЕРВОГО ЭКРАНА:
   // Положите видео в assets папку, например hero-video.mp4
