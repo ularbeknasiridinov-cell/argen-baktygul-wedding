@@ -1,129 +1,304 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ky">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Арген & Бактыгүл — Үйлөнүү той</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5eadc" />
+  <title>Куда сыйга чакыруу</title>
+  <style>
+    :root{
+      --burgundy:#850d1e;
+      --burgundy-dark:#5e0714;
+      --burgundy-light:#a51d31;
+      --gold:#c89a45;
+      --paper:#f9f1e5;
+      --safe-top:max(10px, env(safe-area-inset-top));
+      --safe-bottom:max(10px, env(safe-area-inset-bottom));
+      --safe-left:max(8px, env(safe-area-inset-left));
+      --safe-right:max(8px, env(safe-area-inset-right));
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5eadc}
+    body{font-family:Georgia,"Times New Roman",serif;touch-action:pan-y}
+    button{font:inherit}
+
+    .app{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#f5eadc}
+    .track{
+      position:absolute;inset:0 auto auto 0;
+      width:100vw;height:500dvh;
+      display:flex;flex-direction:column;
+      will-change:transform;
+      transition:transform .72s cubic-bezier(.22,.61,.36,1);
+    }
+    .slide{position:relative;flex:0 0 100dvh;width:100vw;height:100dvh;overflow:hidden;background:#f7eee3}
+
+    /* ---------- PAGE 1 / ENVELOPE ---------- */
+    .envelope-slide{
+      background:url('assets/envelope-bg.webp') center center/cover no-repeat;
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+    }
+    .envelope-slide::before{content:"";position:absolute;inset:0;background:rgba(255,249,241,.18);pointer-events:none;z-index:0}
+    .envelope-stage{
+      position:relative;
+      width:min(84vw,380px);
+      aspect-ratio:1.48/1;
+      transform:translateY(-2vh);
+      perspective:900px;
+      filter:drop-shadow(0 18px 22px rgba(66,24,20,.20));
+      z-index:5;
+    }
+    .env-back{
+      position:absolute;left:0;right:0;top:18%;bottom:0;height:auto;
+      border-radius:14px 14px 18px 18px;
+      background:
+        radial-gradient(circle at 50% 10%,rgba(255,255,255,.08),transparent 24%),
+        linear-gradient(155deg,var(--burgundy-light) 0%,var(--burgundy) 52%,var(--burgundy-dark) 100%);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+      z-index:1;
+    }
+    .env-front{
+      position:absolute;left:0;right:0;top:18%;bottom:0;height:auto;
+      border-radius:0 0 18px 18px;
+      background:linear-gradient(165deg,#971429 0%,#760b1c 58%,#650716 100%);
+      clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+      z-index:4;
+      box-shadow:inset 0 -1px 0 rgba(255,255,255,.06);
+    }
+    .env-flap{
+      position:absolute;left:0;right:0;top:18%;height:52%;
+      border-radius:16px 16px 0 0;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.035),transparent 30%),
+        linear-gradient(160deg,#a51930 0%,#820d20 57%,#690816 100%);
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      transform-origin:50% 0;
+      transform:rotateX(0deg);
+      transition:transform .9s cubic-bezier(.22,.72,.2,1);
+      z-index:6;
+      box-shadow:0 4px 7px rgba(40,10,10,.16);
+      backface-visibility:visible;transform-style:preserve-3d;
+    }
+    .seal{
+      position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);
+      width:min(15vw,58px);height:min(15vw,58px);border-radius:50%;
+      background:
+        radial-gradient(circle at 34% 28%,#ffe6a6 0%,#e3b95f 30%,#bd8734 62%,#89591f 100%);
+      box-shadow:0 5px 10px rgba(70,25,13,.30),inset 0 0 0 2px rgba(255,230,170,.28);
+      z-index:8;
+      transition:opacity .28s ease,transform .28s ease;
+    }
+    .seal::before,.seal::after{content:"";position:absolute;border-radius:50%}
+    .seal::before{inset:7px;border:1px solid rgba(106,65,20,.52)}
+    .seal::after{inset:16px;background:radial-gradient(circle,#c99844 0%,#a06d29 75%);box-shadow:inset 0 0 0 1px rgba(255,231,170,.35)}
+    .envelope-hit{position:absolute;inset:-10%;z-index:12;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .envelope-stage.open .env-flap{transform:rotateX(158deg)}
+    .envelope-stage.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+
+    /* ---------- CONTENT PAGES ---------- */
+    .content-slide{display:flex;align-items:center;justify-content:center;background:url('assets/envelope-bg.webp') center/cover no-repeat}
+    .content-slide::before{content:"";position:absolute;inset:0;background:rgba(255,249,241,.32);z-index:0;pointer-events:none}
+    .slide-img{
+      position:absolute;inset:0;margin:auto;
+      width:100%;height:100%;object-fit:contain;object-position:center;
+      display:block;z-index:2;
+    }
+    .rotating-ornament{
+      position:absolute;left:50%;top:50%;
+      width:min(78vw,430px);aspect-ratio:1/1;
+      transform:translate(-50%,-50%);
+      background:url('assets/round-transparent.webp') center/contain no-repeat;
+      opacity:.085;
+      mix-blend-mode:multiply;
+      animation:spinOrnament 31s linear infinite;
+      z-index:6;pointer-events:none;
+    }
+    @keyframes spinOrnament{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+    .side-conveyor{
+      position:fixed;top:0;bottom:0;width:11px;
+      background:url('assets/conveyor-transparent.webp') center top/125px auto repeat-y;
+      z-index:30;pointer-events:none;
+      opacity:0;transition:opacity .35s ease;
+    }
+    .side-conveyor.on{opacity:.78}
+    .side-conveyor.left{left:var(--safe-left);animation:moveDown 22s linear infinite}
+    .side-conveyor.right{right:var(--safe-right);animation:moveUp 22s linear infinite}
+    @keyframes moveDown{from{background-position-y:-250px}to{background-position-y:0}}
+    @keyframes moveUp{from{background-position-y:0}to{background-position-y:-250px}}
+
+    .pager{
+      position:fixed;right:calc(var(--safe-right) + 16px);top:50%;transform:translateY(-50%);
+      display:flex;flex-direction:column;gap:8px;z-index:35;
+      opacity:0;transition:opacity .35s ease;pointer-events:none;
+    }
+    .pager.on{opacity:1}
+    .dot{width:6px;height:6px;border-radius:999px;background:rgba(132,25,31,.22);transition:.25s ease}
+    .dot.active{height:20px;background:#8b2029}
+
+    .timer{
+      position:absolute;left:50%;bottom:calc(var(--safe-bottom) + 12px);transform:translateX(-50%);
+      width:min(82vw,360px);z-index:12;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+      padding:7px;border-radius:16px;
+      background:rgba(251,245,237,.90);backdrop-filter:blur(5px);
+      border:1px solid rgba(119,42,36,.10);box-shadow:0 8px 24px rgba(60,30,22,.08);
+    }
+    .timer-cell{text-align:center;border-radius:11px;background:rgba(255,255,255,.70);padding:7px 2px 6px}
+    .timer-num{font-size:clamp(18px,5.5vw,27px);line-height:1;color:#761725;font-weight:700}
+    .timer-label{font-size:10px;color:#8a6257;margin-top:4px}
+
+    .touch-prev,.touch-next{position:fixed;left:0;right:0;height:18%;border:0;background:transparent;z-index:28;display:none}
+    .touch-prev.on,.touch-next.on{display:block}
+    .touch-prev{top:0}.touch-next{bottom:0}
+
+    @media(max-width:430px){
+      .envelope-stage{width:82vw;transform:translateY(-1vh)}
+      .rotating-ornament{width:84vw;opacity:.075}
+      .side-conveyor{width:9px;background-size:108px auto}
+      .pager{right:calc(var(--safe-right) + 12px)}
+    }
+  </style>
 </head>
 <body>
-  <div class="noise"></div>
-
-  <!-- 1. Конверт -->
-  <section id="coverScreen" class="cover-screen">
-    <div class="cover-ornament rotate-slow"></div>
-
-    <div class="cover-copy">
-      <p class="small-upper">Үйлөнүү тойго чакыруу</p>
-      <h1>Арген <span>&</span> Бактыгүл</h1>
-      <p class="cover-hint">Конверттин ортосун басыңыз</p>
-    </div>
-
-    <button id="openInviteBtn" class="envelope-btn" aria-label="Чакырууну ачуу">
-      <span class="envelope">
-        <span class="letter">
-          <b>Чакыруу</b>
-          <i></i><i class="short"></i>
-        </span>
-        <span class="env-back"></span>
-        <span class="env-left"></span>
-        <span class="env-right"></span>
-        <span class="env-bottom"></span>
-        <span class="env-top"></span>
-        <span class="seal">♥</span>
-      </span>
-    </button>
-
-    <p class="cover-bottom">Сизди кубанычыбызга күбө болууга чакырабыз</p>
-  </section>
-
-  <!-- 2. Узун чакыруу -->
-  <main id="invitePage" class="invite-page hidden">
-    <button id="musicBtn" class="music-btn" type="button" aria-label="Музыканы күйгүзүү">
-      <span class="music-icon">♪</span>
-      <span id="musicText">Ыр</span>
-    </button>
-
-    <audio id="weddingAudio" loop preload="auto"></audio>
-
-    <section class="hero-section">
-      <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="auto">
-        <source src="assets/hero-video.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-shade"></div>
-
-      <div class="hero-content">
-        <p class="small-upper light">Үйлөнүү той</p>
-        <h2 id="heroNames">Арген <span>&</span> Бактыгүл</h2>
-        <p id="heroDate">9-август, 2026 · 16:00</p>
-      </div>
-
-      <div class="paper-tear"></div>
-    </section>
-
-    <section class="section intro-section">
-      <div class="red-symbol">✥</div>
-      <p class="small-upper">Урматтуу коноктор!</p>
-      <h3>Үйлөнүү тоюна чакыруу</h3>
-      <p id="introText" class="lead-text"></p>
-    </section>
-
-    <section class="section story-section">
-      <div class="section-title">
-        <span></span>
-        <p class="script-title">Биздин тарых</p>
-        <span></span>
-      </div>
-
-      <div class="story-card">
-        <h3>Арген жана Бактыгүл</h3>
-        <p id="storyTextOne"></p>
-        <p id="storyTextTwo"></p>
+<audio id="music" src="assets/music.mp3" preload="none" loop></audio>
+<div class="app">
+  <div class="track" id="track">
+    <section class="slide envelope-slide">
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="env-back"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal"></div>
+        <button class="envelope-hit" id="openEnvelope" aria-label="Конвертти ачуу"></button>
       </div>
     </section>
 
-    <section class="section calendar-section">
-      <div class="calendar-head">
-        <h3 id="calendarMonth">АВГУСТ</h3>
-        <h3 id="calendarYear">2026</h3>
-      </div>
-
-      <div class="calendar-grid" id="calendarGrid"></div>
-      <p class="calendar-note" id="calendarNote"> 9 Август — биздин өзгөчө күн</p>
+    <section class="slide content-slide">
+      <img class="slide-img" src="assets/slide1.webp" alt="Куда сыйга чакыруу" />
+      <div class="rotating-ornament"></div>
     </section>
 
-    <section class="place-section">
-      <div class="place-bg" id="placeBg"></div>
-      <div class="place-overlay"></div>
-      <div class="place-content">
-        <p class="script-title light">Той өтүүчү жай</p>
-        <h3 id="cityText">Бишкек шаары</h3>
-        <p id="addressText">Улица Максима Горького, 115 “Altyn Palace” рестораны</p>
-        <a id="mapBtn" class="red-btn" href="#" target="_blank" rel="noopener">КАРТАНЫ АЧУУ ↗</a>
-      </div>
+    <section class="slide content-slide">
+      <img class="slide-img" src="assets/slide2.webp" alt="Ыр саптары" />
+      <div class="rotating-ornament"></div>
     </section>
 
-    <section class="section countdown-section">
-      <p class="small-upper">Тойго чейин калды</p>
-      <div class="countdown">
-        <div><b id="days">00</b><span>күн</span></div>
-        <div><b id="hours">00</b><span>саат</span></div>
-        <div><b id="minutes">00</b><span>мүнөт</span></div>
-        <div><b id="seconds">00</b><span>секунд</span></div>
+    <section class="slide content-slide">
+      <img class="slide-img" src="assets/slide3.webp" alt="Урматтуу кудаалар" />
+      <div class="rotating-ornament"></div>
+    </section>
+
+    <section class="slide content-slide">
+      <img class="slide-img" src="assets/slide4.webp" alt="Дата жана дарек" />
+      <div class="rotating-ornament"></div>
+      <div class="timer" aria-label="Таймер">
+        <div class="timer-cell"><div class="timer-num" id="days">00</div><div class="timer-label">күн</div></div>
+        <div class="timer-cell"><div class="timer-num" id="hours">00</div><div class="timer-label">саат</div></div>
+        <div class="timer-cell"><div class="timer-num" id="minutes">00</div><div class="timer-label">мүн</div></div>
+        <div class="timer-cell"><div class="timer-num" id="seconds">00</div><div class="timer-label">сек</div></div>
       </div>
     </section>
+  </div>
 
-    <section class="section final-section">
-      <div class="border-orn top"></div>
-      <p class="small-upper white">Урматтоо менен той ээлери:</p>
-      <h3 id="hostsText">Алмазбек & Саламат</h3>
-      <p id="finalText">Сиздин келишиңиз биз үчүн чоң кубаныч.</p>
-      <a id="whatsappBtn" class="white-btn" href="#" target="_blank" rel="noopener">Катышууну билдирүү</a>
-      <div class="border-orn bottom"></div>
-    </section>
-  </main>
+  <div class="side-conveyor left" id="conveyorLeft"></div>
+  <div class="side-conveyor right" id="conveyorRight"></div>
+  <div class="pager" id="pager"></div>
+  <button class="touch-prev" id="prev"></button>
+  <button class="touch-next" id="next"></button>
+</div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+<script>
+  const track = document.getElementById('track');
+  const envelopeStage = document.getElementById('envelopeStage');
+  const openEnvelope = document.getElementById('openEnvelope');
+  const music = document.getElementById('music');
+  const pager = document.getElementById('pager');
+  const conveyorLeft = document.getElementById('conveyorLeft');
+  const conveyorRight = document.getElementById('conveyorRight');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+
+  const TOTAL = 5;
+  let current = 0;
+  let opened = false;
+  let autoplay = null;
+
+  for(let i=1;i<TOTAL;i++){
+    const dot=document.createElement('div');
+    dot.className='dot'+(i===1?' active':'');
+    pager.appendChild(dot);
+  }
+
+  function setDecorations(){
+    const on = current > 0;
+    conveyorLeft.classList.toggle('on',on);
+    conveyorRight.classList.toggle('on',on);
+    pager.classList.toggle('on',on);
+    prev.classList.toggle('on',on);
+    next.classList.toggle('on',on);
+    [...pager.children].forEach((dot,i)=>dot.classList.toggle('active',i===current-1));
+  }
+
+  function goTo(index, restart=true){
+    current=Math.max(0,Math.min(TOTAL-1,index));
+    track.style.transform=`translateY(-${current*100}dvh)`;
+    setDecorations();
+    if(restart && current>0) startAuto();
+  }
+
+  function startAuto(){
+    clearInterval(autoplay);
+    autoplay=setInterval(()=>{
+      if(current>0 && current<TOTAL-1) goTo(current+1,false);
+      else clearInterval(autoplay);
+    },5600);
+  }
+
+  function playMusic(){
+    music.volume=.62;
+    music.play().catch(()=>{});
+  }
+
+  openEnvelope.addEventListener('click',()=>{
+    if(opened) return;
+    opened=true;
+    envelopeStage.classList.add('open');
+    playMusic();
+    setTimeout(()=>goTo(1,false),2200);
+    setTimeout(startAuto,3050);
+  });
+
+  prev.addEventListener('click',()=>{ if(current>1) goTo(current-1); });
+  next.addEventListener('click',()=>{ if(current>0 && current<TOTAL-1) goTo(current+1); });
+
+  let startY=0;
+  document.addEventListener('touchstart',e=>{startY=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(current===0) return;
+    const dy=e.changedTouches[0].clientY-startY;
+    if(Math.abs(dy)>45){
+      if(dy<0 && current<TOTAL-1) goTo(current+1);
+      if(dy>0 && current>1) goTo(current-1);
+    }
+  },{passive:true});
+
+  function updateTimer(){
+    const target=new Date('2026-09-10T12:00:00+06:00').getTime();
+    let diff=Math.max(0,target-Date.now());
+    const d=Math.floor(diff/86400000); diff-=d*86400000;
+    const h=Math.floor(diff/3600000); diff-=h*3600000;
+    const m=Math.floor(diff/60000); diff-=m*60000;
+    const s=Math.floor(diff/1000);
+    document.getElementById('days').textContent=String(d).padStart(2,'0');
+    document.getElementById('hours').textContent=String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+  }
+  updateTimer();
+  setInterval(updateTimer,1000);
+  setDecorations();
+</script>
 </body>
 </html>
