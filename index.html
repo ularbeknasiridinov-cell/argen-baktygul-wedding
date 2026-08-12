@@ -162,7 +162,7 @@
   </style>
 </head>
 <body>
-<audio id="music" src="assets/music.mp3" preload="none" loop></audio>
+<audio id="music" src="assets/music.mp3" preload="auto" autoplay loop playsinline></audio>
 <div class="app">
   <div class="track" id="track">
     <section class="slide envelope-slide">
@@ -258,8 +258,21 @@
 
   function playMusic(){
     music.volume=.62;
-    music.play().catch(()=>{});
+    const attempt = music.play();
+    if(attempt && typeof attempt.catch === 'function') attempt.catch(()=>{});
   }
+
+  // Пытаемся включить музыку сразу после открытия ссылки.
+  // Если браузер блокирует автозапуск со звуком, музыка стартует
+  // при самом первом касании/клике по странице — ещё до открытия конверта.
+  playMusic();
+  window.addEventListener('DOMContentLoaded', playMusic, {once:true});
+  window.addEventListener('load', playMusic, {once:true});
+  window.addEventListener('pageshow', playMusic);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) playMusic(); });
+  ['pointerdown','touchstart','click','keydown'].forEach(evt=>{
+    document.addEventListener(evt, playMusic, {once:true, passive:evt==='touchstart'});
+  });
 
   openEnvelope.addEventListener('click',()=>{
     if(opened) return;
